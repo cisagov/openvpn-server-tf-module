@@ -58,24 +58,6 @@ variable "hostname" {
   type        = string
 }
 
-variable "nessus_hostname_key" {
-  description = "The SSM Parameter Store key whose corresponding value contains the hostname of the CDM Tenable Nessus server to which the Nessus Agent should link (e.g. /cdm/nessus/hostname)."
-  nullable    = false
-  type        = string
-}
-
-variable "nessus_key_key" {
-  description = "The SSM Parameter Store key whose corresponding value contains the secret key that the Nessus Agent should use when linking with the CDM Tenable Nessus server (e.g. /cdm/nessus/key)."
-  nullable    = false
-  type        = string
-}
-
-variable "nessus_port_key" {
-  description = "The SSM Parameter Store key whose corresponding value contains the port to which the Nessus Agent should connect when linking with the CDM Tenable Nessus server (e.g. /cdm/nessus/port)."
-  nullable    = false
-  type        = string
-}
-
 variable "private_networks" {
   description = "A list of network netmasks that exist behind the VPN server (e.g. [\"10.224.0.0 255.240.0.0\", \"192.168.100.0 255.255.255.0\"]).  These will be pushed to the client."
   nullable    = false
@@ -189,20 +171,6 @@ variable "crowdstrike_falcon_sensor_install_path" {
   description = "The install path of the CrowdStrike Falcon sensor (e.g. /opt/CrowdStrike)."
   nullable    = false
   type        = string
-}
-
-variable "nessus_agent_install_path" {
-  default     = "/opt/nessus_agent"
-  description = "The install path of the Nessus Agent (e.g. /opt/nessus_agent)."
-  nullable    = false
-  type        = string
-}
-
-variable "nessus_groups" {
-  default     = ["COOL_Fed_32"]
-  description = "A list of strings, each of which is the name of a group in the CDM Tenable Nessus server that the Nessus Agent should join (e.g. [\"group1\", \"group2\"])."
-  nullable    = false
-  type        = list(string)
 }
 
 variable "qualys_cloud_agent_fedramp" {

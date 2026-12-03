@@ -24,9 +24,6 @@ module "ssmreadrole" {
   ssm_names = [
     var.crowdstrike_falcon_sensor_customer_id_key,
     var.crowdstrike_falcon_sensor_tags_key,
-    var.nessus_hostname_key,
-    var.nessus_key_key,
-    var.nessus_port_key,
     var.qualys_cloud_agent_activation_id_key,
     var.qualys_cloud_agent_customer_id_key,
     var.qualys_cloud_agent_server_uri_key,
