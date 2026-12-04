@@ -34,9 +34,6 @@ module "example" {
   hostname                                  = "vpn.fonz.shark-jump.foo.org"
   freeipa_domain                            = "shark-jump.foo.org"
   freeipa_realm                             = "SHARK-JUMP.FOO.ORG"
-  nessus_hostname_key                       = "/thulsa/doom/nessus/hostname"
-  nessus_key_key                            = "/thulsa/doom/nessus/key"
-  nessus_port_key                           = "/thulsa/doom/nessus/port"
   private_networks                          = ["10.10.1.0 255.255.255.0"]
   private_zone_id                           = "MYZONEID"
   private_reverse_zone_id                   = "MYREVZONEID"
