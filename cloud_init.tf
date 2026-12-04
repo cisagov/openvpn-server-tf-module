@@ -164,24 +164,6 @@ data "cloudinit_config" "cloud_init_tasks" {
 
   part {
     content = templatefile(
-      "${path.module}/cloudinit/link-nessus-agent.py", {
-        nessus_agent_install_path = var.nessus_agent_install_path
-        nessus_groups             = join(",", var.nessus_groups)
-        nessus_hostname_key       = var.nessus_hostname_key
-        nessus_key_key            = var.nessus_key_key
-        nessus_port_key           = var.nessus_port_key
-        ssm_read_role_arn         = module.ssmreadrole.role.arn
-        # This is the region where the SSM parameters are stored
-        ssm_region = var.ssm_region
-    })
-    # Note that text/x-python is not supported here:
-    # https://cloudinit.readthedocs.io/en/latest/explanation/format.html#mime-multi-part-archive
-    content_type = "text/x-shellscript"
-    filename     = "link-nessus-agent.py"
-  }
-
-  part {
-    content = templatefile(
       "${path.module}/cloudinit/configure-falcon-sensor.py", {
         falcon_customer_id_key     = var.crowdstrike_falcon_sensor_customer_id_key
         falcon_sensor_install_path = var.crowdstrike_falcon_sensor_install_path
